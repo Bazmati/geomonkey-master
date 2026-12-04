@@ -28,6 +28,11 @@
                 <article class="pres-show-content">
                     <p class="pre-line mb-0">{{ page.content }}</p>
                 </article>
+                {% if page.updatedAt %}
+                    <p class="text-muted small mt-3">
+                        <i class="bi bi-pencil me-1"></i>{{ 'presentation.updated'|trans({'%date%': page.updatedAt|date('d/m/Y')}) }}
+                    </p>
+                {% endif %}
 
                 {# Navigation précédent / suivant #}
                 <nav class="d-flex justify-content-between gap-3 mt-4" aria-label="{{ 'presentation.nav_aria'|trans }}">

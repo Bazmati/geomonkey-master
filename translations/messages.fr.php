@@ -403,7 +403,8 @@ return [
     'newsletter.already_text' => 'L\'adresse <strong>%email%</strong> ne reçoit déjà plus la newsletter.',
     'newsletter.unknown_title' => 'Lien de désinscription inconnu',
     'newsletter.unknown_text' => 'Ce lien n\'est plus valide : il a peut-être déjà été utilisé ou remplacé par une nouvelle inscription. Aucune action supplémentaire est nécessaire — tu ne recevras pas la newsletter depuis cette adresse.',
-
+    'presentation.updated' => 'Mis à jour le %date%',
+    
     // ===== i18n Lot 2b : FormType, erreurs événements et flashs contrôleurs =====
     'form.amount_donation.label' => 'Montant de ton don (€)',
     'form.amount_donation.not_blank' => 'Merci de choisir un montant.',

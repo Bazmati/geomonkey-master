@@ -9,6 +9,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: PresentationPageRepository::class)]
 #[ORM\Table(name: 'presentation_page')]
+#[ORM\HasLifecycleCallbacks]  
 class PresentationPage
 {
     #[ORM\Id]
@@ -56,6 +57,12 @@ class PresentationPage
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
+    }
+
+    #[ORM\PreUpdate]
+    public function onPreUpdate(): void
+    {
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     // --- GETTERS / SETTERS ---

@@ -403,7 +403,8 @@ return [
     'newsletter.already_text' => 'The address <strong>%email%</strong> already receives no newsletter.',
     'newsletter.unknown_title' => 'Unknown unsubscribe link',
     'newsletter.unknown_text' => 'This link is no longer valid: it may have already been used or superseded by a new subscription. No further action is needed — you will not receive the newsletter at this address.',
-
+    'presentation.updated' => 'Updated on %date%',
+    
     // ===== i18n Lot 2b : FormType, erreurs événements et flashs contrôleurs =====
     'form.amount_donation.label' => 'Your donation amount (€)',
     'form.amount_donation.not_blank' => 'Please choose an amount.',
