@@ -183,11 +183,12 @@ class ImageManager
             $ok = @mkdir($dir, 0755, true);
         }
 
-        // API v4 : lecture via decodePath
         $image = $manager->decodePath($file->getPathname());
 
-        // Resize à la largeur max, sans jamais agrandir
-        $image->resizeDown(width: $maxWidth);
+        // Scale proportionnel à la largeur max, sans jamais agrandir.
+        // NE PAS utiliser resize()/resizeDown() : ces méthodes ÉTIRENT l'image
+        // sans tenir compte du ratio (doc Intervention v3 : "simply stretches").
+        $image->scaleDown(width: $maxWidth);
 
         // 🔒 RGPD : le ré-encodage WebP reconstruit l'image depuis les pixels,
         // les métadonnées (EXIF, GPS, ICC) ne sont pas copiées.
