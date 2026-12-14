@@ -74,11 +74,17 @@ class ImageManagerTest extends TestCase
 
     public function testUploadRejectsLargeFile(): void
     {
-        // Create a file larger than 5MB
-        $largeContent = str_repeat('A', 6 * 1024 * 1024);
+        // Fichier plus volumineux que la limite actuelle (50 Mo).
+        // Écriture par blocs de 1 Mo : on dépasse le plafond sans allouer
+        // 51 Mo d'un coup en mémoire (CI sobre, disque tmp uniquement).
         $tmpFile = tempnam(sys_get_temp_dir(), 'test_large');
-        file_put_contents($tmpFile, $largeContent);
-        
+        $handle = fopen($tmpFile, 'wb');
+        $chunk = str_repeat('A', 1024 * 1024);
+        for ($i = 0; $i < 51; $i++) {   // 51 Mo > MAX_FILE_SIZE (50 Mo)
+            fwrite($handle, $chunk);
+        }
+        fclose($handle);
+
         $uploadedFile = new UploadedFile(
             $tmpFile,
             'large.jpg',
@@ -91,7 +97,7 @@ class ImageManagerTest extends TestCase
         $event->setTitle('Test Event');
 
         $this->expectException(FileException::class);
-        $this->expectExceptionMessage('Fichier trop volumineux');
+        $this->expectExceptionMessage('Fichier trop volumineux (max 50 Mo)');
         $this->imageManager->upload($event, $uploadedFile);
     }
 
