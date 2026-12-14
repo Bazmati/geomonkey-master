@@ -39,7 +39,14 @@ class ImageManager
 
     private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
-    private const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    private const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 Mo : photos brutes smartphone OK
+
+    /**
+     * Plafond de dimensions en pixels.
+     * 10000px couvre les photos 50 MP des smartphones récents (ex. 8192x6144)
+     * tout en bloquant les tentatives d'abus (décompression de bombes PNG géantes).
+     */
+    private const MAX_DIMENSION = 10000;
 
     public function __construct(string $publicDir)
     {
@@ -61,6 +68,10 @@ class ImageManager
     /**
      * Upload and process an image for an entity.
      * Generates small, medium, and large versions in WebP format.
+     *
+     * NB : l'original n'est JAMAIS stocké sur le disque. Il vit dans le tmp
+     * de PHP le temps de générer les 3 tailles WebP, puis disparaît.
+     * Un upload de 25 Mo ne laisse donc que ~3 fichiers WebP légers.
      */
     public function upload(ImageableInterface $entity, UploadedFile $file): void
     {
@@ -102,7 +113,11 @@ class ImageManager
 
         // 2. Check file size
         if ($file->getSize() > self::MAX_FILE_SIZE) {
-            throw new FileException('Fichier trop volumineux (max 5MB)');
+            // Message calculé depuis la constante : plus jamais de « max 5MB » mensonger
+            throw new FileException(sprintf(
+                'Fichier trop volumineux (max %d Mo)',
+                self::MAX_FILE_SIZE / 1024 / 1024
+            ));
         }
 
         // 3. Check MIME type from client
@@ -110,6 +125,7 @@ class ImageManager
         if (!in_array($mimeType, self::ALLOWED_MIME_TYPES, true)) {
             throw new FileException('Type de fichier non autorisé: ' . $mimeType);
         }
+        
 
         // 4. Check file extension
         $extension = strtolower($file->getClientOriginalExtension());
@@ -131,8 +147,12 @@ class ImageManager
             $width = $imageInfo[0];
             $height = $imageInfo[1];
 
-            if ($width > 5000 || $height > 5000) {
-                throw new FileException('Image trop grande (max 5000x5000px)');
+            if ($width > self::MAX_DIMENSION || $height > self::MAX_DIMENSION) {
+                throw new FileException(sprintf(
+                    'Image trop grande (max %dx%dpx)',
+                    self::MAX_DIMENSION,
+                    self::MAX_DIMENSION
+                ));
             }
         }
         // If getimagesize fails but finfo says it's a valid image, we accept it
@@ -178,14 +198,18 @@ class ImageManager
 
     /**
      * Create an ImageManager instance based on available extensions.
+     *
+     * Imagick en priorité : bien plus économe en mémoire que GD sur les gros
+     * fichiers (une 50 MP en GD ≈ 200 Mo de RAM ; Imagick travaille en flux).
+     * GD reste le repli, il suffit pour les images courantes.
      */
     private function createImageManager(): ?InterventionImageManager
     {
-        if (extension_loaded('gd')) {
-            return InterventionImageManager::usingDriver(GdDriver::class);
-        }
         if (extension_loaded('imagick')) {
             return InterventionImageManager::usingDriver(ImagickDriver::class);
+        }
+        if (extension_loaded('gd')) {
+            return InterventionImageManager::usingDriver(GdDriver::class);
         }
         return null;
     }

@@ -83,6 +83,7 @@
                                                 <a href="{{ path('admin_projects_edit', {'id': project.id}) }}" class="btn btn-sm btn-gm-yellow" title="Modifier">
                                                     <i class="bi bi-pencil-fill"></i>
                                                 </a>
+                                                {% if is_granted('ENTITY_DELETE', project) %}
                                                 {% include 'front/partials/_delete_button.html.twig' with {
                                                     id: project.id,
                                                     path: path('admin_projects_delete', {'id': project.id}),
@@ -90,6 +91,13 @@
                                                     confirm_message: 'Êtes-vous sûr de vouloir supprimer ce projet ?',
                                                     csrf_token: csrf_token('delete' ~ project.id)
                                                 } %}
+                                                {% else %}
+                                                    <button type="button" class="btn btn-sm btn-outline-danger" disabled
+                                                            tabindex="-1" aria-disabled="true"
+                                                            title="Tu n'as pas le droit de supprimer ce projet">
+                                                        <i class="bi bi-trash-fill"></i>
+                                                    </button>
+                                                {% endif %}
                                             </div>
                                         </td>
                                     </tr>
@@ -139,6 +147,7 @@
                                         <a href="{{ path('admin_projects_edit', {'id': project.id}) }}" class="btn btn-sm btn-gm-yellow">
                                             <i class="bi bi-pencil-fill"></i> Modifier
                                         </a>
+                                        {% if is_granted('ENTITY_DELETE', project) %}
                                         {% include 'front/partials/_delete_button.html.twig' with {
                                             id: project.id,
                                             path: path('admin_projects_delete', {'id': project.id}),
@@ -147,6 +156,13 @@
                                             csrf_token: csrf_token('delete' ~ project.id),
                                             suffix: 'm'
                                         } %}
+                                        {% else %}
+                                            <button type="button" class="btn btn-sm btn-outline-danger" disabled
+                                                    tabindex="-1" aria-disabled="true"
+                                                    title="Tu n'as pas le droit de supprimer ce projet">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        {% endif %}
                                     </div>
                                 </div>
                             </div>
