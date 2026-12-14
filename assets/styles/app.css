@@ -2690,3 +2690,48 @@ body > footer,
     border-color: var(--gm-gray-900);
     color: var(--gm-gray-300);
 }
+
+/* ============================================================
+   Overlay de chargement global (voir assets/app.js)
+   ============================================================ */
+#gm-busy-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;                     /* au-dessus des modales Bootstrap (1055) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(28, 28, 26, 0.55);        /* --gm-bg translucide */
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+#gm-busy-overlay.gm-busy-visible {
+    opacity: 1;
+    visibility: visible;
+}
+.gm-busy-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.4rem;
+    background: var(--gm-surface);
+    border: 1px solid var(--gm-gray-900);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+}
+.gm-busy-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-top-color: var(--gm-green);
+    border-radius: 50%;
+    animation: gm-busy-spin 0.8s linear infinite;
+}
+.gm-busy-text {
+    color: var(--gm-text);
+    font-size: 0.95rem;
+}
+@keyframes gm-busy-spin { to { transform: rotate(360deg); } }
