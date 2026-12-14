@@ -39,7 +39,7 @@ class ImageManager
 
     private const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
-    private const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 Mo : photos brutes smartphone OK
+    private const MAX_FILE_SIZE = 50 * 1024 * 1024; // 25 Mo : photos brutes smartphone OK
 
     /**
      * Plafond de dimensions en pixels.
