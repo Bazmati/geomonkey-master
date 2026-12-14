@@ -2735,3 +2735,165 @@ body > footer,
     font-size: 0.95rem;
 }
 @keyframes gm-busy-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   GALERIE FRONT — patchwork + lightbox (classes du template
+   templates/front/gallery/index.html.twig, enfin stylées)
+   ============================================================ */
+
+/* ----- Grille patchwork (masonry par colonnes CSS) ----- */
+.gm-patchwork {
+    columns: 3;
+    column-gap: 1.25rem;
+}
+@media (max-width: 991.98px) {
+    .gm-patchwork { columns: 2; }
+}
+@media (max-width: 575.98px) {
+    .gm-patchwork { columns: 1; }
+}
+
+.gm-patch {
+    break-inside: avoid;              /* une vignette ne coupe jamais entre deux colonnes */
+    position: relative;
+    margin: 0 0 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--gm-gray-900);
+    border-radius: .9rem;
+    background: var(--gm-surface);
+    cursor: zoom-in;
+}
+
+/* L'image garde TOUJOURS sa forme : largeur de colonne,
+   hauteur naturelle, object-fit: cover en sécurité anti-distorsion */
+.gm-patch .gm-patch-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin: 0;                        /* neutralise le margin 1.5rem des img génériques */
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform .3s ease;
+}
+.gm-patch:hover .gm-patch-img {
+    transform: scale(1.03);           /* le zoom doux, contenu dans le cadre arrondi */
+}
+
+/* ----- Légende au survol ----- */
+.gm-patch-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    margin: 0;
+    padding: .75rem 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+    color: var(--gm-text);
+    font-size: .85rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none;
+}
+.gm-patch:hover .gm-patch-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ----- Badge cadenas (images non publiques) ----- */
+.gm-patch-lock {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .65);
+    color: var(--gm-yellow);
+    font-size: .8rem;
+}
+
+/* ----- Boutons admin rapides sur la vignette ----- */
+.gm-patch-admin {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    display: flex;
+    gap: .4rem;
+}
+
+/* ============================================================
+   LIGHTBOX plein écran
+   ============================================================ */
+.gm-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1900;                    /* sous l'overlay busy (2000), au-dessus des modales */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 9, .94);
+}
+.gm-lightbox[hidden] {
+    display: none;
+}
+
+.gm-lightbox-figure {
+    max-width: min(94vw, 1400px);
+    margin: 0;
+    text-align: center;
+}
+
+/* L'image grande garde aussi sa forme : contrainte en max,
+   jamais en width/height fixes => aucune distorsion */
+.gm-lightbox-img {
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .6);
+}
+.gm-lightbox-caption {
+    margin-top: .75rem;
+    color: var(--gm-text);
+    font-size: .95rem;
+}
+
+.gm-lightbox-close,
+.gm-lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--gm-gray-900);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .5);
+    color: var(--gm-text);
+    font-size: 1.2rem;
+    transition: border-color .2s ease, color .2s ease;
+}
+.gm-lightbox-close:hover,
+.gm-lightbox-nav:hover {
+    border-color: var(--gm-green);
+    color: var(--gm-green);
+}
+.gm-lightbox-close { top: 1rem; right: 1rem; transform: none; }
+.gm-lightbox-prev { left: 1rem; }
+.gm-lightbox-next { right: 1rem; }
+
+.gm-lightbox-counter {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gm-gray-500, #999);
+    font-size: .85rem;
+}
