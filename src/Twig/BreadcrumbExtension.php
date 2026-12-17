@@ -38,39 +38,118 @@ class BreadcrumbExtension extends AbstractExtension
         'app_gallery_index'       => 'app_home',
         'app_presentation_index'  => 'app_home',
         'app_membership_register' => 'app_home',
+        
+        // ========== ADMIN SECTION ==========
+        
+        // Dashboard
+        'app_admin_dashboard' => null,
+        
         // Admin — blog (préfixe app_admin_blog_*)
         'app_admin_blog_index'        => 'app_admin_dashboard',
         'app_admin_blog_new'          => 'app_admin_blog_index',
         'app_admin_blog_edit'         => 'app_admin_blog_index',
-        'admin_blog_category_index'   => 'app_admin_dashboard',
+        'app_admin_blog_delete'       => 'app_admin_blog_index',
+        'app_admin_blog_toggle_publish' => 'app_admin_blog_index',
+        
+        // Admin — blog categories (préfixe admin_blog_category_*)
+        'admin_blog_category_index'   => 'app_admin_blog_index',
         'admin_blog_category_new'     => 'admin_blog_category_index',
         'admin_blog_category_edit'    => 'admin_blog_category_index',
-        'admin_blog_tag_index'        => 'app_admin_dashboard',
+        'admin_blog_category_delete'  => 'admin_blog_category_index',
+        
+        // Admin — blog tags (préfixe admin_blog_tag_*)
+        'admin_blog_tag_index'        => 'app_admin_blog_index',
         'admin_blog_tag_new'          => 'admin_blog_tag_index',
         'admin_blog_tag_edit'         => 'admin_blog_tag_index',
-        // Admin — événements
-        'admin_events_index' => 'app_admin_dashboard',
-        'admin_events_new'   => 'admin_events_index',
-        'admin_events_edit'  => 'admin_events_index',
+        'admin_blog_tag_delete'       => 'admin_blog_tag_index',
+        
+        // Admin — événements (préfixe admin_events_*)
+        'admin_events_index'         => 'app_admin_dashboard',
+        'admin_events_new'           => 'admin_events_index',
+        'admin_events_edit'          => 'admin_events_index',
+        'admin_events_delete'        => 'admin_events_index',
+        'admin_events_toggle_publish' => 'admin_events_index',
+        'admin_events_participants'  => 'admin_events_index',
+        'admin_events_participant_attended'  => 'admin_events_participants',
+        'admin_events_participant_remove'   => 'admin_events_participants',
+        
+        // Admin — event categories (préfixe admin_event_category_*)
+        'admin_event_category_index'  => 'admin_events_index',
+        'admin_event_category_new'    => 'admin_event_category_index',
+        'admin_event_category_edit'   => 'admin_event_category_index',
+        'admin_event_category_delete' => 'admin_event_category_index',
+        
+        // Admin — event tags (préfixe admin_event_tag_*)
+        'admin_event_tag_index'       => 'admin_events_index',
+        'admin_event_tag_new'         => 'admin_event_tag_index',
+        'admin_event_tag_edit'        => 'admin_event_tag_index',
+        'admin_event_tag_delete'      => 'admin_event_tag_index',
+        
         // Admin — galerie
-        'app_admin_gallery_image_index' => 'app_admin_dashboard',
-        'app_admin_gallery_image_new'   => 'app_admin_gallery_image_index',
-        'app_admin_gallery_image_edit' => 'app_admin_gallery_image_index',
+        'app_admin_gallery_image_index'      => 'app_admin_dashboard',
+        'app_admin_gallery_image_new'        => 'app_admin_gallery_image_index',
+        'app_admin_gallery_image_edit'       => 'app_admin_gallery_image_index',
+        'app_admin_gallery_image_delete'     => 'app_admin_gallery_image_index',
+        'app_admin_gallery_image_publish'    => 'app_admin_gallery_image_index',
+        'app_admin_gallery_image_withdraw_consent' => 'app_admin_gallery_image_index',
+        
         // Admin — adhésions
-        'app_admin_membership_requests' => 'app_admin_dashboard',
-        'app_admin_membership_list'      => 'app_admin_dashboard',
-        'app_admin_membership_fee_index' => 'app_admin_dashboard',
-        'app_admin_membership_fee_edit'  => 'app_admin_membership_fee_index',
+        'app_admin_membership_requests'      => 'app_admin_dashboard',
+        'app_admin_membership_validate'      => 'app_admin_membership_requests',
+        'app_admin_membership_list'          => 'app_admin_dashboard',
+        'app_admin_membership_offline'       => 'app_admin_membership_list',
+        'app_admin_membership_fee_index'     => 'app_admin_dashboard',
+        'app_admin_membership_fee_edit'      => 'app_admin_membership_fee_index',
+        
         // Admin — présentation
-        'app_admin_presentation_index' => 'app_admin_dashboard',
-        'app_admin_presentation_new'   => 'app_admin_presentation_index',
-        'app_admin_presentation_edit'  => 'app_admin_presentation_index',
+        'app_admin_presentation_index'      => 'app_admin_dashboard',
+        'app_admin_presentation_new'        => 'app_admin_presentation_index',
+        'app_admin_presentation_edit'       => 'app_admin_presentation_index',
+        'app_admin_presentation_delete'      => 'app_admin_presentation_index',
+        'app_admin_presentation_toggle_active' => 'app_admin_presentation_index',
+        
         // Admin — utilisateurs
-        'app_admin_user_index' => 'app_admin_dashboard',
-        'app_admin_user_new'   => 'app_admin_user_index',
-        'app_admin_user_edit'  => 'app_admin_user_index',
-        // Admin — réseaux sociaux
-        'app_admin_social_index' => 'app_admin_dashboard',
+        'app_admin_user_index'               => 'app_admin_dashboard',
+        'app_admin_user_new'                 => 'app_admin_user_index',
+        'app_admin_user_edit'                => 'app_admin_user_index',
+        'app_admin_user_delete'              => 'app_admin_user_index',
+        
+        // Admin — dons
+        'app_admin_donation_index'           => 'app_admin_dashboard',
+        'app_admin_donation_offline'         => 'app_admin_donation_index',
+        
+        // Admin — messages
+        'app_admin_message_index'            => 'app_admin_dashboard',
+        'app_admin_message_compose'          => 'app_admin_message_index',
+        'app_admin_message_show'             => 'app_admin_message_index',
+        
+        // Admin — projets
+        'admin_projects_index'               => 'app_admin_dashboard',
+        'admin_projects_new'                 => 'admin_projects_index',
+        'admin_projects_edit'                => 'admin_projects_index',
+        'admin_projects_delete'              => 'admin_projects_index',
+        'admin_projects_toggle_publish'      => 'admin_projects_index',
+        'admin_projects_tasks'               => 'admin_projects_index',
+        'admin_projects_task_new'            => 'admin_projects_tasks',
+        'admin_projects_task_edit'           => 'admin_projects_tasks',
+        'admin_projects_task_delete'         => 'admin_projects_tasks',
+        'admin_projects_task_document_delete' => 'admin_projects_tasks',
+        'admin_projects_task_document_download' => 'admin_projects_tasks',
+        
+        // Admin — export
+        'app_admin_export_users'             => 'app_admin_dashboard',
+        'app_admin_export_memberships'       => 'app_admin_dashboard',
+        'app_admin_export_event_participants' => 'app_admin_dashboard',
+        'app_admin_export_donations'         => 'app_admin_dashboard',
+        
+        // Admin — social
+        'app_admin_social_index'              => 'app_admin_dashboard',
+        'app_admin_social_external_id'       => 'app_admin_social_index',
+        'app_admin_social_toggle'            => 'app_admin_social_index',
+        'app_admin_social_toggle_auto'       => 'app_admin_social_index',
+        
+        // Admin — search
+        'app_admin_search'                    => 'app_admin_dashboard',
     ];
 
     /**
@@ -78,39 +157,113 @@ class BreadcrumbExtension extends AbstractExtension
      */
     private const LABELS = [
         'app_admin_dashboard'     => 'Backoffice',
-        // Admin — blog
+        
+        // Admin — blog (app_admin_blog_*)
         'app_admin_blog_index'      => 'Articles',
-        'app_admin_blog_new'       => 'Créer',
-        'app_admin_blog_edit'      => 'Modifier',
-        'admin_blog_category_index' => 'Catégories blog',
-        'admin_blog_category_new'   => 'Créer',
-        'admin_blog_category_edit'  => 'Modifier',
-        'admin_blog_tag_index' => 'Tags blog',
-        'admin_blog_tag_new'   => 'Créer',
-        'admin_blog_tag_edit'  => 'Modifier',
-        // Admin — événements
-        'admin_events_index' => 'Événements',
-        'admin_events_new'   => 'Créer',
-        'admin_events_edit'  => 'Modifier',
+        'app_admin_blog_new'       => 'Créer un article',
+        'app_admin_blog_edit'      => 'Modifier l\'article',
+        'app_admin_blog_delete'    => 'Supprimer l\'article',
+        'app_admin_blog_toggle_publish' => 'Publier/Dépublier',
+        
+        // Admin — blog categories (admin_blog_category_*)
+        'admin_blog_category_index' => 'Catégories',
+        'admin_blog_category_new'   => 'Nouvelle catégorie',
+        'admin_blog_category_edit'  => 'Modifier la catégorie',
+        'admin_blog_category_delete' => 'Supprimer la catégorie',
+        
+        // Admin — blog tags (admin_blog_tag_*)
+        'admin_blog_tag_index' => 'Tags',
+        'admin_blog_tag_new'   => 'Nouveau tag',
+        'admin_blog_tag_edit'  => 'Modifier le tag',
+        'admin_blog_tag_delete' => 'Supprimer le tag',
+        
+        // Admin — événements (admin_events_*)
+        'admin_events_index'         => 'Événements',
+        'admin_events_new'           => 'Nouvel événement',
+        'admin_events_edit'          => 'Modifier l\'événement',
+        'admin_events_delete'        => 'Supprimer l\'événement',
+        'admin_events_toggle_publish' => 'Publier/Dépublier',
+        'admin_events_participants'  => 'Participants',
+        'admin_events_participant_attended'  => 'Présence',
+        'admin_events_participant_remove'   => 'Retirer',
+        
+        // Admin — event categories (admin_event_category_*)
+        'admin_event_category_index'  => 'Catégories d\'événements',
+        'admin_event_category_new'    => 'Nouvelle catégorie',
+        'admin_event_category_edit'   => 'Modifier la catégorie',
+        'admin_event_category_delete' => 'Supprimer',
+        
+        // Admin — event tags (admin_event_tag_*)
+        'admin_event_tag_index'       => 'Tags d\'événements',
+        'admin_event_tag_new'         => 'Nouveau tag',
+        'admin_event_tag_edit'        => 'Modifier le tag',
+        'admin_event_tag_delete'      => 'Supprimer',
+        
         // Admin — galerie
-        'app_admin_gallery_image_index' => 'Galerie',
-        'app_admin_gallery_image_new'   => 'Créer',
-        'app_admin_gallery_image_edit' => 'Modifier',
+        'app_admin_gallery_image_index'      => 'Galerie',
+        'app_admin_gallery_image_new'        => 'Ajouter une image',
+        'app_admin_gallery_image_edit'       => 'Modifier l\'image',
+        'app_admin_gallery_image_delete'     => 'Supprimer',
+        'app_admin_gallery_image_publish'    => 'Publier',
+        'app_admin_gallery_image_withdraw_consent' => 'Retirer le consentement',
+        
         // Admin — adhésions
-        'app_admin_membership_requests' => 'Demandes d\'adhésion',
-        'app_admin_membership_list'      => 'Adhésions',
-        'app_admin_membership_fee_index' => 'Cotisations',
-        'app_admin_membership_fee_edit'  => 'Modifier',
+        'app_admin_membership_requests'      => 'Demandes d\'adhésion',
+        'app_admin_membership_validate'      => 'Valider',
+        'app_admin_membership_list'          => 'Liste des adhésions',
+        'app_admin_membership_offline'       => 'Adhésion hors ligne',
+        'app_admin_membership_fee_index'     => 'Cotisations',
+        'app_admin_membership_fee_edit'      => 'Modifier la cotisation',
+        
         // Admin — présentation
-        'app_admin_presentation_index' => 'Présentation',
-        'app_admin_presentation_new'   => 'Créer',
-        'app_admin_presentation_edit'  => 'Modifier',
+        'app_admin_presentation_index'      => 'Pages de présentation',
+        'app_admin_presentation_new'        => 'Nouvelle page',
+        'app_admin_presentation_edit'       => 'Modifier la page',
+        'app_admin_presentation_delete'      => 'Supprimer',
+        'app_admin_presentation_toggle_active' => 'Activer/Désactiver',
+        
         // Admin — utilisateurs
-        'app_admin_user_index' => 'Utilisateurs',
-        'app_admin_user_new'   => 'Créer',
-        'app_admin_user_edit'  => 'Modifier',
-        // Admin — réseaux sociaux
-        'app_admin_social_index' => 'Réseaux sociaux',
+        'app_admin_user_index'               => 'Utilisateurs',
+        'app_admin_user_new'                 => 'Nouvel utilisateur',
+        'app_admin_user_edit'                => 'Modifier l\'utilisateur',
+        'app_admin_user_delete'              => 'Supprimer',
+        
+        // Admin — dons
+        'app_admin_donation_index'           => 'Dons',
+        'app_admin_donation_offline'         => 'Don hors ligne',
+        
+        // Admin — messages
+        'app_admin_message_index'            => 'Messagerie',
+        'app_admin_message_compose'          => 'Nouveau message',
+        'app_admin_message_show'             => 'Voir le message',
+        
+        // Admin — projets
+        'admin_projects_index'               => 'Projets',
+        'admin_projects_new'                 => 'Nouveau projet',
+        'admin_projects_edit'                => 'Modifier le projet',
+        'admin_projects_delete'              => 'Supprimer',
+        'admin_projects_toggle_publish'      => 'Publier/Dépublier',
+        'admin_projects_tasks'               => 'Tâches',
+        'admin_projects_task_new'            => 'Nouvelle tâche',
+        'admin_projects_task_edit'           => 'Modifier la tâche',
+        'admin_projects_task_delete'         => 'Supprimer',
+        'admin_projects_task_document_delete' => 'Supprimer le document',
+        'admin_projects_task_document_download' => 'Télécharger',
+        
+        // Admin — export
+        'app_admin_export_users'             => 'Export utilisateurs',
+        'app_admin_export_memberships'       => 'Export adhésions',
+        'app_admin_export_event_participants' => 'Export participants',
+        'app_admin_export_donations'         => 'Export dons',
+        
+        // Admin — social
+        'app_admin_social_index'              => 'Réseaux sociaux',
+        'app_admin_social_external_id'       => 'ID externe',
+        'app_admin_social_toggle'            => 'Activer/Désactiver',
+        'app_admin_social_toggle_auto'       => 'Auto',
+        
+        // Admin — search
+        'app_admin_search'                    => 'Recherche',
     ];
 
     /**

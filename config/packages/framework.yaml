@@ -9,9 +9,10 @@ framework:
 
     # Note that the session will be started ONLY if you read or write from it.
     session:
-        cookie_secure: true
+        cookie_secure: false
         cookie_httponly: true
-        cookie_samesite: 'lax'
+        cookie_samesite: null
+        cookie_domain: null
         handler_id: null
 
     #esi: true

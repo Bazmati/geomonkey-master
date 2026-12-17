@@ -1,0 +1,4 @@
+# config/packages/prod/framework.yaml
+framework:
+    session:
+        cookie_secure: true

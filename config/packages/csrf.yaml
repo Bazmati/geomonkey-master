@@ -1,11 +1,14 @@
-# Enable stateless CSRF protection for forms and logins/logouts
-framework:
-    form:
-        csrf_protection:
-            token_id: submit
+# Force l'utilisation du token manager classique au lieu de SameOrigin
+# pour éviter les problèmes de dépendance JavaScript
+services:
+    security.csrf.token_manager:
+        class: Symfony\Component\Security\Csrf\CsrfTokenManager
+        arguments:
+            $generator: '@security.csrf.token_generator'
+            $storage: '@security.csrf.token_storage'
 
-    csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+    security.csrf.token_generator:
+        class: Symfony\Component\Security\Csrf\TokenGenerator\UriSafeTokenGenerator
+
+    security.csrf.token_storage:
+        class: Symfony\Component\Security\Csrf\TokenStorage\NativeSessionTokenStorage
